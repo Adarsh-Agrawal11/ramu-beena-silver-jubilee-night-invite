@@ -12,22 +12,20 @@ import {
   Check,
   Phone,
   MessageCircle,
-  Heart,
   Crown,
   Music,
   Utensils,
-  Users,
-  Cake,
   Palette,
   Shirt,
   FolderOpen,
-  Music2
+  Music2,
+  Lock
 } from 'lucide-react';
 import { ACTIVE_THEME_KEY, THEMES, applyThemeToDocument } from './theme.js';
 
 const CUSTOM_LOGO_SRC = '/logo.png'; // Set to null to keep the built-in crest
 const SITE_URL = 'https://ramubeena-25th.vercel.app/';
-const OUTFIT_DRIVE_URL = 'https://drive.google.com/drive/folders/1gqaVAqP86epAA3S1-1Ey9V5Yvcha1dOU?usp=sharing'; // Replace with your actual Google Drive link if desired
+const OUTFIT_DRIVE_URL = 'https://drive.google.com/drive/folders/1gqaVAqP86epAA3S1-1Ey9V5Yvcha1dOU?usp=sharing';
 
 // ==========================================
 // 1. UNIVERSAL AUDIO PLAYER (SMART STATE TRACKING)
@@ -60,15 +58,12 @@ class UniversalAudioPlayer {
 
     this.addInteractionListeners();
 
-    // Smart visibility handler: pause audio when hidden, but don't force-reset the banner if user wanted it playing
     this.handleVisibilityChange = () => {
       if (document.hidden) {
         if (!this.audio.paused) {
           this.audio.pause();
-          // We keep musicOn state as true so the prompt doesn't re-appear when returning
         }
       } else {
-        // Optional: auto-resume when coming back if it was playing before
         if (this.hasAutoStarted && !this.userExplicitlyStopped) {
           this.audio.play().catch(() => {});
         }
@@ -472,123 +467,41 @@ const RoyalCelebrationBackground = ({ theme }) => {
 };
 
 // ==========================================
-// 6. CONNECTED VERTICAL EVENT TIMELINE COMPONENT
+// 6. MYSTERY EVENING TEASER SECTION (KEEPS SURPRISES HIDDEN)
 // ==========================================
-const TIMELINE_EVENTS = [
+const SURPRISE_PILLARS = [
   {
-    step: '01',
-    title: 'Guest Arrival',
-    subtitle: 'A Royal Welcome with Warmth & Festive Cheer',
-    timing: 'Timing to be announced',
-    icon: Users,
-  },
-  {
-    step: '02',
-    title: "Beena & Ramu's Grand Entry",
-    subtitle: 'Welcoming the Couple of the Hour · 25 Years Strong',
-    timing: 'Timing to be announced',
     icon: Crown,
+    label: 'Chapter I',
+    title: 'Heartfelt Milestones',
+    description:
+      '25 years, countless memories and a story worth celebrating."'
   },
   {
-    step: '03',
-    title: 'Varmala Ceremony',
-    subtitle: 'Renewing Vows with Garlands of Love & Eternal Grace',
-    timing: 'Timing to be announced',
-    icon: Heart,
-  },
-  {
-    step: '04',
-    title: 'Ring Exchange',
-    subtitle: 'Sealing Twenty-Five Years of Love with Timeless Rings',
-    timing: 'Timing to be announced',
-    icon: Sparkles,
-  },
-  {
-    step: '05',
-    title: 'Cake Cutting',
-    subtitle: 'Toasting a Sweet Silver Milestone Surrounded by Loved Ones',
-    timing: 'Timing to be announced',
-    icon: Cake,
-  },
-  {
-    step: '06',
-    title: 'Live Concert & Celebration',
-    subtitle: 'Don\'t rush off after dinner! Stick around for a live musical showcase that will close out the night in style.',
-    timing: 'Timing to be announced',
     icon: Music,
+    label: 'Chapter II',
+    title: 'Rhythm & Revelry',
+    description:
+      'Special performances and moments to make the evening unforgettable.',
   },
   {
-    step: '07',
-    title: 'Dinner',
-    subtitle: 'A Grand Festive Feast Crafted for Loved Ones',
-    timing: 'Timing to be announced',
     icon: Utensils,
+    label: 'Chapter III',
+    title: 'A Royal Feast',
+    description:
+      'Delicious food, lovely company and a night to savour.',
   },
 ];
 
-const ConnectedEventTimeline = ({ theme }) => {
-  const containerRef = useRef(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [visibleNodes, setVisibleNodes] = useState({});
-
-  useEffect(() => {
-    let ticking = false;
-
-    const updateProgress = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const windowH = window.innerHeight;
-      const triggerPoint = windowH * 0.62;
-      const totalHeight = rect.height;
-
-      const scrolled = triggerPoint - rect.top;
-      const pct = Math.max(0, Math.min(100, (scrolled / totalHeight) * 100));
-      setScrollProgress(pct);
-      ticking = false;
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateProgress);
-        ticking = true;
-      }
-    };
-
-    updateProgress();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    const elements = document.querySelectorAll('[data-timeline-idx]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = entry.target.getAttribute('data-timeline-idx');
-            setVisibleNodes((prev) => ({ ...prev, [idx]: true }));
-          }
-        });
-      },
-      { threshold: 0.22, rootMargin: '0px 0px -10% 0px' }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
+const EveningMysteryTeaser = ({ theme }) => {
   return (
     <section
-      id="timeline"
+      id="surprises"
       className="relative z-10 py-24 px-5 border-t"
       style={{ borderColor: `rgba(${theme.secondaryRgb}, 0.16)` }}
     >
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-14">
           <div
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border mb-4"
             style={{
@@ -596,175 +509,86 @@ const ConnectedEventTimeline = ({ theme }) => {
               backgroundColor: theme.surfaceDeep,
             }}
           >
-            <Sparkles className="w-3.5 h-3.5" style={{ color: theme.accent }} />
+            <Lock className="w-3.5 h-3.5" style={{ color: theme.accent }} />
             <span
               className="text-[11px] uppercase tracking-[0.3em]"
               style={{ color: theme.accent }}
             >
-              The Evening Unfolds
+              Shhh... It&apos;s a Surprise
             </span>
           </div>
           <h2 className="font-editorial text-4xl md:text-5xl liquid-silver-text font-semibold">
-            Here&apos;s What&apos;s in Store
+            An Evening Kept Under Wraps
           </h2>
           <p
-            className="text-sm mt-3 max-w-xl mx-auto"
+            className="text-sm md:text-base mt-3 max-w-2xl mx-auto leading-relaxed"
             style={{ color: theme.textMuted }}
           >
-            From the first welcome to the final celebration, here&apos;s how the evening will unfold.
+            Some celebrations are best experienced without spoilers. We are keeping the evening&apos;s itinerary and special moments a secret—just arrive ready to be swept off your feet.
           </p>
         </div>
 
-        <div ref={containerRef} className="relative py-4">
-          <div
-            className="absolute top-0 bottom-0 left-6 md:left-1/2 md:-translate-x-1/2 w-[2px] rounded-full"
-            style={{ backgroundColor: `rgba(${theme.secondaryRgb}, 0.22)` }}
-          />
-
-          <div
-            className="absolute top-0 left-6 md:left-1/2 md:-translate-x-1/2 w-[2px] rounded-full transition-all duration-150 ease-out"
-            style={{
-              height: `${scrollProgress}%`,
-              background: theme.timelineGradient,
-              boxShadow: theme.timelineGlow,
-            }}
-          />
-
-          <div className="space-y-10 md:space-y-14">
-            {TIMELINE_EVENTS.map((ev, index) => {
-              const Icon = ev.icon;
-              const isEven = index % 2 === 1;
-              const nodeThreshold = ((index + 0.35) / TIMELINE_EVENTS.length) * 100;
-              const isLit = scrollProgress >= nodeThreshold || visibleNodes[index];
-
-              return (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          {SURPRISE_PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                className="relative p-8 rounded-3xl royal-themed-card border text-center flex flex-col items-center transition-transform duration-300 hover:-translate-y-1"
+                style={{ borderColor: `rgba(${theme.accentRgb}, 0.32)` }}
+              >
                 <div
-                  key={ev.step}
-                  data-timeline-idx={index}
-                  className="relative flex items-center md:justify-between"
+                  className="w-12 h-12 mb-5 rounded-full border flex items-center justify-center"
+                  style={{
+                    backgroundColor: theme.surfaceDeep,
+                    borderColor: `rgba(${theme.accentRgb}, 0.42)`,
+                    color: theme.accent,
+                  }}
                 >
-                  <div
-                    className={`absolute left-6 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center w-11 h-11 rounded-full transition-all duration-700 ${
-                      isLit ? 'scale-110' : 'scale-95'
-                    }`}
-                    style={
-                      isLit
-                        ? {
-                            background: theme.btnGradient,
-                            color: theme.btnText,
-                            boxShadow: theme.timelineGlow,
-                          }
-                        : {
-                            backgroundColor: theme.bgMid,
-                            color: theme.textMuted,
-                            border: `1px solid rgba(${theme.secondaryRgb}, 0.35)`,
-                          }
-                    }
-                  >
-                    <Icon className="w-4 h-4" />
-                  </div>
-
-                  <div className="hidden md:block md:w-[44%]">
-                    {!isEven && (
-                      <div
-                        className={`relative p-6 sm:p-7 rounded-2xl royal-themed-card border transition-all duration-700 ${
-                          isLit ? 'opacity-100 translate-y-0' : 'opacity-45 translate-y-5'
-                        }`}
-                        style={{
-                          borderColor: isLit
-                            ? `rgba(${theme.accentRgb}, 0.45)`
-                            : `rgba(${theme.secondaryRgb}, 0.16)`,
-                        }}
-                      >
-                        <span
-                          className="hidden md:block absolute top-1/2 -right-8 w-8 h-px transition-colors duration-700"
-                          style={{
-                            backgroundColor: isLit
-                              ? `rgba(${theme.accentRgb}, 0.65)`
-                              : `rgba(${theme.secondaryRgb}, 0.25)`,
-                          }}
-                        />
-                        <div className="flex items-center justify-between gap-2 mb-2">
-                          <span
-                            className="text-[11px] font-semibold uppercase tracking-[0.28em]"
-                            style={{ color: theme.accent }}
-                          >
-                            Milestone {ev.step}
-                          </span>
-                          <span
-                            className="px-3 py-1 rounded-full border text-[10px] uppercase tracking-[0.18em]"
-                            style={{
-                              backgroundColor: theme.surfaceDeep,
-                              borderColor: `rgba(${theme.secondaryRgb}, 0.28)`,
-                              color: theme.textMuted,
-                            }}
-                          >
-                            {ev.timing}
-                          </span>
-                        </div>
-                        <h3 className="font-editorial text-2xl sm:text-3xl text-white font-semibold">
-                          {ev.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm mt-1" style={{ color: theme.textMuted }}>
-                          {ev.subtitle}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  <div
-                    className={`w-full pl-16 md:pl-0 md:w-[44%] ${
-                      !isEven ? 'md:invisible md:pointer-events-none' : ''
-                    }`}
-                  >
-                    <div
-                      className={`relative p-6 sm:p-7 rounded-2xl royal-themed-card border transition-all duration-700 ${
-                        isLit ? 'opacity-100 translate-y-0' : 'opacity-45 translate-y-5'
-                      }`}
-                      style={{
-                        borderColor: isLit
-                          ? `rgba(${theme.accentRgb}, 0.45)`
-                          : `rgba(${theme.secondaryRgb}, 0.16)`,
-                      }}
-                    >
-                      <span
-                        className="absolute top-1/2 -left-5 md:-left-8 w-5 md:w-8 h-px transition-colors duration-700"
-                        style={{
-                          backgroundColor: isLit
-                            ? `rgba(${theme.accentRgb}, 0.65)`
-                            : `rgba(${theme.secondaryRgb}, 0.25)`,
-                        }}
-                      />
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span
-                          className="text-[11px] font-semibold uppercase tracking-[0.28em]"
-                          style={{ color: theme.accent }}
-                        >
-                          Milestone {ev.step}
-                        </span>
-                        <span
-                          className="px-3 py-1 rounded-full border text-[10px] uppercase tracking-[0.18em]"
-                          style={{
-                            backgroundColor: theme.surfaceDeep,
-                            borderColor: `rgba(${theme.secondaryRgb}, 0.28)`,
-                            color: theme.textMuted,
-                          }}
-                        >
-                          {ev.timing}
-                        </span>
-                      </div>
-                      <h3 className="font-editorial text-2xl sm:text-3xl text-white font-semibold">
-                        {ev.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm mt-1" style={{ color: theme.textMuted }}>
-                        {ev.subtitle}
-                      </p>
-                    </div>
-                  </div>
+                  <Icon className="w-5 h-5" />
                 </div>
-              );
-            })}
+                <span
+                  className="text-[10px] uppercase tracking-[0.28em] mb-2 font-semibold"
+                  style={{ color: theme.accent }}
+                >
+                  {item.label}
+                </span>
+                <h3 className="font-editorial text-2xl sm:text-3xl text-white font-semibold mb-3">
+                  {item.title}
+                </h3>
+                <p
+                  className="text-xs sm:text-sm leading-relaxed"
+                  style={{ color: theme.textMuted }}
+                >
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div
+          className="max-w-2xl mx-auto p-6 rounded-2xl border text-center backdrop-blur-md"
+          style={{
+            backgroundColor: theme.surfaceDeep,
+            borderColor: `rgba(${theme.secondaryRgb}, 0.28)`,
+          }}
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Sparkles className="w-4 h-4" style={{ color: theme.accent }} />
+            <span
+              className="text-[11px] uppercase tracking-[0.26em] font-semibold"
+              style={{ color: theme.accent }}
+            >
+              The Reveal Happens Live
+            </span>
           </div>
+          <p
+            className="font-editorial italic text-lg sm:text-xl"
+            style={{ color: theme.textBody }}
+          >
+            “All you need to bring is your presence, your blessings, and your celebratory spirit—we&apos;ll take care of the rest.”
+          </p>
         </div>
       </div>
     </section>
@@ -1056,7 +880,7 @@ const renderRoyalInvitationCanvas = async (canvas, theme) => {
 
   ctx.fillStyle = theme.textMuted;
   ctx.font = '400 24px Montserrat, sans-serif';
-  ctx.fillText('Evening · Exact timing to follow', W / 2, cardY + 176);
+  ctx.fillText('Evening · 6:00 PM Onwards ', W / 2, cardY + 176);
 
   ctx.strokeStyle = `rgba(${theme.accentRgb}, 0.35)`;
   ctx.lineWidth = 1.2;
@@ -1261,7 +1085,7 @@ export default function App() {
 
   const [showLogoReveal, setShowLogoReveal] = useState(true);
   const [musicOn, setMusicOn] = useState(false);
-  const [userInteracted, setUserInteracted] = useState(false); // Tracks if user clicked play at least once
+  const [userInteracted, setUserInteracted] = useState(false);
   const [inviteModalOpen, setInviteModalOpen] = useState(false);
   const [daysLeft, setDaysLeft] = useState(0);
   const [inlineCardUrl, setInlineCardUrl] = useState('');
@@ -1460,7 +1284,7 @@ With warm regards,
         <div className="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5">
             <span className="font-editorial text-xl md:text-2xl font-bold liquid-silver-text tracking-wider">
-              B &amp; R 
+              B &amp; R
             </span>
           </a>
 
@@ -1469,7 +1293,7 @@ With warm regards,
             style={{ color: theme.textMuted }}
           >
             <a href="#glance" className="hover:text-white transition">At a Glance</a>
-            <a href="#timeline" className="hover:text-white transition">Events</a>
+            <a href="#surprises" className="hover:text-white transition">The Evening</a>
             <a href="#venue" className="hover:text-white transition">Venue</a>
             <a href="#attire" className="hover:text-white transition">Attire</a>
             <a href="#contacts" className="hover:text-white transition">Family Contacts</a>
@@ -1494,7 +1318,8 @@ With warm regards,
 
               {paletteDrawerOpen && (
                 <div
-                  className="absolute left-0 -translate-x-4 sm:translate-x-0 sm:left-0 mt-2.5 w-[min(17rem,calc(100vw-2rem))] rounded-2xl border p-3 shadow-2xl z-50 backdrop-blur-xl"style={{
+                  className="absolute left-0 -translate-x-4 sm:translate-x-0 sm:left-0 mt-2.5 w-[min(17rem,calc(100vw-2rem))] rounded-2xl border p-3 shadow-2xl z-50 backdrop-blur-xl"
+                  style={{
                     backgroundColor: theme.bgMid,
                     borderColor: `rgba(${theme.accentRgb}, 0.4)`,
                   }}
@@ -1667,7 +1492,7 @@ With warm regards,
               className="font-editorial italic text-xl sm:text-2xl max-w-2xl mx-auto leading-relaxed mb-8"
               style={{ color: theme.textBody }}
             >
-              “Twenty-five years of shared dreams, quiet strength, and unwavering love—join us as we celebrate the Silver Jubilee of Beena &amp; Ramu Agrawal with an evening of joy, blessings, and togetherness.”
+              “From building a life together to creating countless beautiful memories, their journey has been one worth celebrating. And now, it's time to bring everyone together for an evening filled with joy, music, laughter and wonderful moments.”
             </p>
 
             <div
@@ -1756,9 +1581,10 @@ With warm regards,
         </div>
       </section>
 
-      {/* BETTER POSITIONED FLOATING SOUND PROMPT (Bottom-Right Floating Badge) */}
+      {/* FLOATING SOUND PROMPT */}
       {!showLogoReveal && !userInteracted && !musicOn && (
-        <div className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-4 z-50 animate-bounce md:bottom-6 md:right-6">  <button
+        <div className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-4 z-50 animate-bounce md:bottom-6 md:right-6">
+          <button
             onClick={toggleMusic}
             className="flex items-center gap-2 px-5 py-3 rounded-full border shadow-[0_10px_30px_rgba(0,0,0,0.85)] transition hover:scale-105 backdrop-blur-xl"
             style={{
@@ -1821,7 +1647,7 @@ With warm regards,
                 className="text-xs uppercase tracking-[0.2em]"
                 style={{ color: theme.textMuted }}
               >
-                Evening · Exact timing to follow
+                Evening · 6:00 PM Onwards
               </p>
             </div>
 
@@ -1890,7 +1716,7 @@ With warm regards,
         </div>
       </section>
 
-      <ConnectedEventTimeline theme={theme} />
+      <EveningMysteryTeaser theme={theme} />
 
       <section
         id="venue"
@@ -1994,10 +1820,7 @@ With warm regards,
                 For those looking for festive inspiration:
               </p>
               <ul className="space-y-3 text-xs md:text-sm" style={{ color: theme.textMuted }}>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: theme.accent }} />
-                  <span><strong className="text-white">Traditional &amp; Festive:</strong> Elegant sarees, lehengas, or traditional kurtas/sherwanis.</span>
-                </li>
+            
                 <li className="flex items-start gap-2.5">
                   <span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: theme.accent }} />
                   <span><strong className="text-white">Indo-Western &amp; Formal:</strong> Stylish fusion wear, cocktail dresses, or smart suits/blazers.</span>
@@ -2203,11 +2026,11 @@ With warm regards,
           </a>
 
           <a
-            href="#timeline"
+            href="#surprises"
             className="flex items-center gap-1.5 px-2.5 py-2 text-[11px] uppercase tracking-wider text-white"
           >
             <Sparkles className="w-3.5 h-3.5" style={{ color: theme.accent }} />
-            <span>Events</span>
+            <span>The Evening</span>
           </a>
 
           <a

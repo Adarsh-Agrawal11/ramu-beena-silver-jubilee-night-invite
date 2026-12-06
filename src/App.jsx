@@ -16,8 +16,6 @@ import {
   Music,
   Utensils,
   Palette,
-  Shirt,
-  FolderOpen,
   Music2,
   Lock
 } from 'lucide-react';
@@ -25,7 +23,6 @@ import { ACTIVE_THEME_KEY, THEMES, applyThemeToDocument } from './theme.js';
 
 const CUSTOM_LOGO_SRC = '/logo.png'; // Set to null to keep the built-in crest
 const SITE_URL = 'https://ramubeena-25th.vercel.app/';
-const OUTFIT_DRIVE_URL = 'https://drive.google.com/drive/folders/1gqaVAqP86epAA3S1-1Ey9V5Yvcha1dOU?usp=sharing';
 
 // ==========================================
 // 1. UNIVERSAL AUDIO PLAYER (SMART STATE TRACKING)
@@ -924,16 +921,31 @@ const WhatsAppInviteModal = ({ isOpen, onClose, theme }) => {
   const [imageUrl, setImageUrl] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const shareMessage = `✨ *25th Silver Jubilee Invitation* ✨
+  const shareMessage = `✨🥂 *25 YEARS. ONE BEAUTIFUL JOURNEY. ONE GRAND CELEBRATION!* 🥂✨
 
-With the Grace of the Almighty & Blessings of Our Elders, we warmly invite you and your family to celebrate 25 golden years of *Beena & Ramu Agrawal*.
+Some moments deserve more than just a celebration. They deserve to be shared with everyone who makes life special.
 
-📅 *Date:* Sunday, 27 December 2026
-📍 *Venue:* Sitaram Rungta Municipal Town Hall, Barbil, Odisha
-🌐 *Invitation:* ${SITE_URL}
+We invite you and your family to celebrate the Silver Jubilee of
 
-With warm regards,
-*The Agrawal Family* 🙏`;
+❤️ *BEENA & RAMU AGRAWAL* ❤️
+
+📅 *Sunday, 27 December 2026*
+📍 *Sitaram Rungta Municipal Town Hall, Barbil, Odisha*
+
+━━━━━━━━━━━━━━━━━━
+
+💌 *YOUR SPECIAL INVITATION IS HERE!*
+
+👇 *TAP THE LINK TO EXPLORE YOUR INVITATION* 👇
+
+🔗 ${SITE_URL}
+
+━━━━━━━━━━━━━━━━━━
+
+We look forward to celebrating this special milestone with you. Your presence will make it even more memorable!
+
+With love,
+*The Agrawal Family* ❤️`;
 
   useEffect(() => {
     if (!isOpen || !canvasRef.current) return;
@@ -1169,16 +1181,31 @@ export default function App() {
   };
 
   const handleInlineShare = async () => {
-    const shareText = `✨ *25th Silver Jubilee Invitation* ✨
+    const shareText = `✨🥂 *25 YEARS. ONE BEAUTIFUL JOURNEY. ONE GRAND CELEBRATION!* 🥂✨
 
-With the Grace of the Almighty & Blessings of Our Elders, we warmly invite you and your family to celebrate 25 golden years of *Beena & Ramu Agrawal*.
+Some moments deserve more than just a celebration. They deserve to be shared with everyone who makes life special.
 
-📅 *Date:* Sunday, 27 December 2026
-📍 *Venue:* Sitaram Rungta Municipal Town Hall, Barbil, Odisha
-🌐 *Invitation:* ${SITE_URL}
+We invite you and your family to celebrate the Silver Jubilee of
 
-With warm regards,
-*The Agrawal Family* 🙏`;
+❤️ *BEENA & RAMU AGRAWAL* ❤️
+
+📅 *Sunday, 27 December 2026*
+📍 *Sitaram Rungta Municipal Town Hall, Barbil, Odisha*
+
+━━━━━━━━━━━━━━━━━━
+
+💌 *YOUR SPECIAL INVITATION IS HERE!*
+
+👇 *TAP THE LINK TO EXPLORE YOUR INVITATION* 👇
+
+🔗 ${SITE_URL}
+
+━━━━━━━━━━━━━━━━━━
+
+We look forward to celebrating this special milestone with you. Your presence will make it even more memorable!
+
+With love,
+*The Agrawal Family* ❤️`;
 
     if (inlineCardUrl && navigator.canShare) {
       try {
@@ -1295,7 +1322,6 @@ With warm regards,
             <a href="#glance" className="hover:text-white transition">At a Glance</a>
             <a href="#surprises" className="hover:text-white transition">The Evening</a>
             <a href="#venue" className="hover:text-white transition">Venue</a>
-            <a href="#attire" className="hover:text-white transition">Attire</a>
             <a href="#contacts" className="hover:text-white transition">Family Contacts</a>
             <a href="#invitation-card" className="hover:text-white transition">Invite Card</a>
           </nav>
@@ -1492,7 +1518,7 @@ With warm regards,
               className="font-editorial italic text-xl sm:text-2xl max-w-2xl mx-auto leading-relaxed mb-8"
               style={{ color: theme.textBody }}
             >
-              “From building a life together to creating countless beautiful memories, their journey has been one worth celebrating. And now, it's time to bring everyone together for an evening filled with joy, music, laughter and wonderful moments.”
+              “From building a life together to creating countless beautiful memories, their journey has been one worth celebrating. And now, it&apos;s time to bring everyone together for an evening filled with joy, music, laughter and wonderful moments.”
             </p>
 
             <div
@@ -1764,85 +1790,6 @@ With warm regards,
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DRESS CODE / ATTIRE GUIDE SECTION WITH DRIVE LINK BUTTON */}
-      <section
-        id="attire"
-        className="relative z-10 py-20 px-5 border-t"
-        style={{ borderColor: `rgba(${theme.secondaryRgb}, 0.16)` }}
-      >
-        <div className="max-w-4xl mx-auto">
-          <div
-            className="royal-themed-card border rounded-3xl p-8 md:p-12 text-center"
-            style={{ borderColor: `rgba(${theme.accentRgb}, 0.35)` }}
-          >
-            <div
-              className="w-12 h-12 mx-auto mb-5 rounded-full border flex items-center justify-center"
-              style={{
-                backgroundColor: theme.surfaceDeep,
-                borderColor: `rgba(${theme.accentRgb}, 0.38)`,
-                color: theme.accent,
-              }}
-            >
-              <Shirt className="w-5 h-5" />
-            </div>
-            <p
-              className="text-xs uppercase tracking-[0.34em] mb-2"
-              style={{ color: theme.accent }}
-            >
-              A Gentle Note
-            </p>
-            <h2 className="font-editorial text-3xl md:text-4xl liquid-silver-text font-semibold mb-6">
-              What to Wear?
-            </h2>
-            <p
-              className="text-sm md:text-base leading-relaxed max-w-2xl mx-auto mb-8"
-              style={{ color: theme.textBody }}
-            >
-              Our greatest wish is simply to celebrate this milestone surrounded by your love and company. There are no strict rules or dress codes here—please wear whatever makes you feel comfortable, joyous, and ready to celebrate!
-            </p>
-
-            <div
-              className="p-6 rounded-2xl border text-left max-w-2xl mx-auto space-y-4 mb-8"
-              style={{
-                backgroundColor: theme.surfaceDeep,
-                borderColor: `rgba(${theme.secondaryRgb}, 0.28)`,
-              }}
-            >
-              <p
-                className="text-xs uppercase tracking-[0.24em] font-semibold"
-                style={{ color: theme.accent }}
-              >
-                For those looking for festive inspiration:
-              </p>
-              <ul className="space-y-3 text-xs md:text-sm" style={{ color: theme.textMuted }}>
-            
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: theme.accent }} />
-                  <span><strong className="text-white">Indo-Western &amp; Formal:</strong> Stylish fusion wear, cocktail dresses, or smart suits/blazers.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: theme.accent }} />
-                  <span><strong className="text-white">Above all:</strong> Come as you are, ready to share smiles, good food, and wonderful memories with us!</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="flex justify-center">
-              <a
-                href={OUTFIT_DRIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="theme-btn-primary inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-xs uppercase tracking-wider hover:opacity-95 transition shadow-lg"
-              >
-                <FolderOpen className="w-4 h-4" />
-                <span>View Outfit Inspiration (Google Drive)</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
         </div>

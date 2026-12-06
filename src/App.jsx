@@ -1951,6 +1951,10 @@ With love,
           <p className="font-editorial text-3xl liquid-silver-text font-semibold">
             The Agrawal Family
           </p>
+          <p className="font-editorial text-3xl liquid-silver-text font-semibold">
+            Event Curated By Eventima Weddings ,
+             Kolkata
+          </p>
         </div>
       </footer>
 

@@ -921,31 +921,21 @@ const WhatsAppInviteModal = ({ isOpen, onClose, theme }) => {
   const [imageUrl, setImageUrl] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const shareMessage = `✨🥂 *25 YEARS. ONE BEAUTIFUL JOURNEY. ONE GRAND CELEBRATION!* 🥂✨
+  const shareMessage = `🥂 25 YEARS. ONE BEAUTIFUL JOURNEY. ✨
 
-Some moments deserve more than just a celebration. They deserve to be shared with everyone who makes life special.
+Join us in celebrating the Silver Jubilee of
 
-We invite you and your family to celebrate the Silver Jubilee of
+❤️ BEENA & RAMU AGRAWAL ❤️
 
-❤️ *BEENA & RAMU AGRAWAL* ❤️
+📅 27 December 2026
+📍 Sitaram Rungta Municipal Town Hall, Barbil
 
-📅 *Sunday, 27 December 2026*
-📍 *Sitaram Rungta Municipal Town Hall, Barbil, Odisha*
-
-━━━━━━━━━━━━━━━━━━
-
-💌 *YOUR SPECIAL INVITATION IS HERE!*
-
-👇 *TAP THE LINK TO EXPLORE YOUR INVITATION* 👇
-
+💌 Your invitation awaits!
 🔗 ${SITE_URL}
 
-━━━━━━━━━━━━━━━━━━
+We look forward to celebrating with you!
 
-We look forward to celebrating this special milestone with you. Your presence will make it even more memorable!
-
-With love,
-*The Agrawal Family* ❤️`;
+The Agrawal Family ❤️`;
 
   useEffect(() => {
     if (!isOpen || !canvasRef.current) return;
@@ -1181,31 +1171,21 @@ export default function App() {
   };
 
   const handleInlineShare = async () => {
-    const shareText = `✨🥂 *25 YEARS. ONE BEAUTIFUL JOURNEY. ONE GRAND CELEBRATION!* 🥂✨
+    const shareText = `🥂 25 YEARS. ONE BEAUTIFUL JOURNEY. ✨
 
-Some moments deserve more than just a celebration. They deserve to be shared with everyone who makes life special.
+Join us in celebrating the Silver Jubilee of
 
-We invite you and your family to celebrate the Silver Jubilee of
+❤️ BEENA & RAMU AGRAWAL ❤️
 
-❤️ *BEENA & RAMU AGRAWAL* ❤️
+📅 27 December 2026
+📍 Sitaram Rungta Municipal Town Hall, Barbil
 
-📅 *Sunday, 27 December 2026*
-📍 *Sitaram Rungta Municipal Town Hall, Barbil, Odisha*
-
-━━━━━━━━━━━━━━━━━━
-
-💌 *YOUR SPECIAL INVITATION IS HERE!*
-
-👇 *TAP THE LINK TO EXPLORE YOUR INVITATION* 👇
-
+💌 Your invitation awaits!
 🔗 ${SITE_URL}
 
-━━━━━━━━━━━━━━━━━━
+We look forward to celebrating with you!
 
-We look forward to celebrating this special milestone with you. Your presence will make it even more memorable!
-
-With love,
-*The Agrawal Family* ❤️`;
+The Agrawal Family ❤️`;
 
     if (inlineCardUrl && navigator.canShare) {
       try {
@@ -1952,8 +1932,7 @@ With love,
             The Agrawal Family
           </p>
           <p className="font-editorial text-3xl liquid-silver-text font-semibold">
-            Event Curated By Eventima Weddings ,
-             Kolkata
+            Event Curated By Eventima Weddings , Kolkata
           </p>
         </div>
       </footer>
